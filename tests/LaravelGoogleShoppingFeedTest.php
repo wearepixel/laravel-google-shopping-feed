@@ -55,7 +55,7 @@ describe('addItem', function () {
         unset($product['g:price']);
 
         expect(fn () => LaravelGoogleShoppingFeed::init()->addItem($product))
-            ->toThrow(MissingRequiredFieldException::class, "g:price");
+            ->toThrow(MissingRequiredFieldException::class, 'g:price');
     });
 });
 
