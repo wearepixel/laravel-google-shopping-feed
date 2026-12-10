@@ -63,7 +63,7 @@ class LaravelGoogleShoppingFeed
         ];
 
         foreach ($this->products as $key => $product) {
-            $data['rss']['channel']['item_' . $key] = $product;
+            $data['rss']['channel']['item_'.$key] = $product;
         }
 
         $xml = ArrayToXml::convert($data, '');
