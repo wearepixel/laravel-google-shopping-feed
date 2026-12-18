@@ -121,6 +121,41 @@ describe('toXml', function () {
             ->and($xml)->toContain('<id>prod-2</id>');
     });
 
+    it('keeps product values that look like item_001', function () {
+        $feed = LaravelGoogleShoppingFeed::init('', '', '');
+        $feed->addItem(validProduct([
+            'id' => 'item_001',
+            'link' => 'https://example.com/products/item_001',
+        ]));
+
+        expect($feed->toXml())
+            ->toContain('<id>item_001</id>')
+            ->toContain('<link>https://example.com/products/item_001</link>');
+    });
+
+    it('keeps line breaks and repeated spaces in text', function () {
+        $feed = LaravelGoogleShoppingFeed::init('Store', "Line one\nLine two", 'https://example.com');
+        $feed->addItem(validProduct([
+            'title' => 'Blue    Nikes',
+            'description' => "First line.\nSecond line.",
+        ]));
+
+        expect($feed->toXml())
+            ->toContain("<description>Line one\nLine two</description>")
+            ->toContain('<title>Blue    Nikes</title>')
+            ->toContain("<description>First line.\nSecond line.</description>");
+    });
+
+    it('writes the feed on a single line', function () {
+        $feed = LaravelGoogleShoppingFeed::init('Store', 'Desc', 'https://example.com');
+        $feed->addItem(validProduct());
+
+        expect($feed->toXml())
+            ->toStartWith('<?xml version="1.0"?><rss xmlns:g="http://base.google.com/ns/1.0" version="2.0"><channel>')
+            ->toEndWith('</channel></rss>')
+            ->not->toContain("\n");
+    });
+
     it('includes namespaced google fields in output', function () {
         $feed = LaravelGoogleShoppingFeed::init('', '', '');
         $feed->addItem(validProduct());

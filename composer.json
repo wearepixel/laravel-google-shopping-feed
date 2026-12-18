@@ -6,7 +6,6 @@
     "laravel",
     "google-shopping-feed"
   ],
-  "version": "5.1.2",
   "homepage": "https://github.com/wearepixel/laravel-google-shopping-feed",
   "license": "MIT",
   "authors": [
